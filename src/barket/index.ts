@@ -1,0 +1,112 @@
+import { fmt } from '../constants';
+
+export interface CartItem {
+  name: string;
+  price: number;
+  qty: number;
+  color: string;
+  icon: string;
+}
+
+export interface RenderInterfaceBasket {
+  receiptNumber: string;
+  receiptDate: string;
+}
+
+export class Basket {
+  private el: HTMLElement;
+  private cart: CartItem[];
+
+  constructor(mountPoint: HTMLElement) {
+    this.el = mountPoint;
+    this.cart = [];
+  }
+
+  addToCart(item: CartItem): void {
+    const existing = this.cart.find((i) => i.name === item.name);
+    if (existing) {
+      existing.qty += item.qty;
+    } else {
+      this.cart.push(item);
+    }
+    this.renderCart();
+  }
+
+  removeFromCart(idx: number): void {
+    this.cart.splice(idx, 1);
+    this.renderCart();
+  }
+
+  render(interfaceRender: RenderInterfaceBasket): void {
+    this.el.innerHTML = `
+      <aside class="tab-panel cart-panel" id="panel-cart">
+        <div class="cart-header">
+          <h3 id="cart-count-label">0 ARTICLES</h3>
+          <div class="ticket-meta" id="ticket-meta">Reçu n° ${interfaceRender.receiptNumber} · ${interfaceRender.receiptDate}</div>
+        </div>
+        <div class="receipt">
+          <div class="cart-list" id="cart-list"></div>
+        </div>
+        <div class="receipt-tear"></div>
+        <div class="bottom-summary">
+          <div class="sum-row"><span>Sous-total</span><span id="sum-subtotal">0 F</span></div>
+          <div class="sum-row total"><span>Total</span><span class="amt" id="sum-total">0 F</span></div>
+          <button class="btn-validate">Valider la vente →</button>
+        </div>
+      </aside>
+    `;
+
+    this.el.querySelector('.btn-validate')?.addEventListener('click', () => {
+      this.openRecap();
+    });
+
+    this.renderCart();
+  }
+
+  private openRecap(): void {
+    // à implémenter selon ta navigation
+  }
+
+  private renderCart(): void {
+    const count = this.cart.reduce((s, i) => s + i.qty, 0);
+    const total = this.cart.reduce((s, i) => s + i.qty * i.price, 0);
+
+    const countLabel = this.el.querySelector('#cart-count-label');
+    const subtotal = this.el.querySelector('#sum-subtotal');
+    const sumTotal = this.el.querySelector('#sum-total');
+    const cartList = this.el.querySelector('#cart-list');
+
+    if (!countLabel || !subtotal || !sumTotal || !cartList) return;
+
+    countLabel.textContent = `${count} ${count === 1 ? 'ARTICLE' : 'ARTICLES'}`;
+    subtotal.textContent = fmt(total);
+    sumTotal.textContent = fmt(total);
+
+    if (this.cart.length === 0) {
+      cartList.innerHTML = `<div class="empty-state"><span class="mark">Panier vide</span>Allez dans « Produits » pour ajouter un article</div>`;
+      return;
+    }
+
+    cartList.innerHTML = this.cart
+      .map(
+        (item, idx) => `
+      <div class="cart-card">
+        <div class="ic" style="background:${item.color};">${item.icon}</div>
+        <div class="info">
+          <div class="pname">${item.name}</div>
+          <div class="pprice">${fmt(item.price)}</div>
+          <div class="meta">Qté : ${item.qty}</div>
+        </div>
+        <button class="del" data-idx="${idx}">✕</button>
+      </div>`
+      )
+      .join('');
+
+    this.el.querySelectorAll('.del').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt((btn as HTMLElement).dataset.idx ?? '0');
+        this.removeFromCart(idx);
+      });
+    });
+  }
+}
