@@ -120,7 +120,7 @@ describe('Basket Component (ms-market)', () => {
   test('Should trigger openRecap when clicking the validation button', () => {
     basket.render(mockMeta);
 
-    // Espionnage sur la méthode privée openRecap (via accès prototype/instance)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const openRecapSpy = vi.spyOn(basket as any, 'openRecap');
 
     const validateBtn = container.querySelector(
