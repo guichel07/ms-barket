@@ -1,14 +1,17 @@
 {
   "name": "tek-ms-barket",
   "private": false,
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "type": "module",
+  "main": "./dist/ms-barket.js",
+  "module": "./dist/ms-barket.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist/"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "vite build && tsc -p tsconfig.json",
     "test": "npx vitest run",
     "test -- --coverage": "npx vitest run --coverage",
     "preview": "vite preview",
