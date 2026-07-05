@@ -48,6 +48,7 @@ describe('Basket Component (ms-market)', () => {
     basket.render(mockMeta);
 
     const item1: CartItem = {
+      id: '2',
       name: 'Tissu Wax',
       price: 4500,
       quantity: 1,
@@ -55,6 +56,7 @@ describe('Basket Component (ms-market)', () => {
       icon: '👕',
     };
     const item2: CartItem = {
+      id: '4',
       name: 'Bazin',
       price: 6000,
       quantity: 2,
@@ -93,6 +95,7 @@ describe('Basket Component (ms-market)', () => {
     basket.render(mockMeta);
 
     const item: CartItem = {
+      id: '1',
       name: 'Pagne',
       price: 3000,
       quantity: 2,
