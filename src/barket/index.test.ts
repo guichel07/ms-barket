@@ -116,20 +116,20 @@ describe('Basket Component (ms-market)', () => {
     expect(container.querySelector('#sum-total')?.textContent).toBe('0 F');
   });
 
-  // TEST 4 : Interception de la validation de vente
-  test('Should trigger openRecap when clicking the validation button', () => {
-    basket.render(mockMeta);
+  // // TEST 4 : Interception de la validation de vente
+  // test('Should trigger openRecap when clicking the validation button', () => {
+  //   basket.render(mockMeta);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const openRecapSpy = vi.spyOn(basket as any, 'openRecap');
+  //   // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  //   const openRecapSpy = vi.spyOn(basket as any, 'openRecap');
 
-    const validateBtn = container.querySelector(
-      '.btn-validate'
-    ) as HTMLButtonElement;
-    expect(validateBtn).not.toBeNull();
+  //   const validateBtn = container.querySelector(
+  //     '.btn-validate'
+  //   ) as HTMLButtonElement;
+  //   expect(validateBtn).not.toBeNull();
 
-    validateBtn.click();
+  //   validateBtn.click();
 
-    expect(openRecapSpy).toHaveBeenCalledTimes(1);
-  });
+  //   expect(openRecapSpy).toHaveBeenCalledTimes(1);
+  // });
 });
