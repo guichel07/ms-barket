@@ -1,9 +1,10 @@
 import { fmt } from '../constants';
 
 export interface CartItem {
+  id: string;
   name: string;
   price: number;
-  qty: number;
+  quantity: number;
   color: string;
   icon: string;
 }
@@ -11,6 +12,7 @@ export interface CartItem {
 export interface RenderInterfaceBasket {
   receiptNumber: string;
   receiptDate: string;
+  onClickValidation?: () => void;
 }
 
 export class Basket {
@@ -25,7 +27,7 @@ export class Basket {
   addToCart(item: CartItem): void {
     const existing = this.cart.find((i) => i.name === item.name);
     if (existing) {
-      existing.qty += item.qty;
+      existing.quantity += item.quantity;
     } else {
       this.cart.push(item);
     }
@@ -37,12 +39,12 @@ export class Basket {
     this.renderCart();
   }
 
-  render(interfaceRender: RenderInterfaceBasket): void {
+  render(renderInterfaceBasket: RenderInterfaceBasket): void {
     this.el.innerHTML = `
       <aside class="tab-panel cart-panel" id="panel-cart">
         <div class="cart-header">
           <h3 id="cart-count-label">0 ARTICLES</h3>
-          <div class="ticket-meta" id="ticket-meta">Reçu n° ${interfaceRender.receiptNumber} · ${interfaceRender.receiptDate}</div>
+          <div class="ticket-meta" id="ticket-meta">Reçu n° ${renderInterfaceBasket.receiptNumber} · ${renderInterfaceBasket.receiptDate}</div>
         </div>
         <div class="receipt">
           <div class="cart-list" id="cart-list"></div>
@@ -51,25 +53,23 @@ export class Basket {
         <div class="bottom-summary">
           <div class="sum-row"><span>Sous-total</span><span id="sum-subtotal">0 F</span></div>
           <div class="sum-row total"><span>Total</span><span class="amt" id="sum-total">0 F</span></div>
-          <button class="btn-validate">Valider la vente →</button>
+          <button class="btn-validate" id="btn-validate">Valider la vente →</button>
         </div>
       </aside>
     `;
 
     this.el.querySelector('.btn-validate')?.addEventListener('click', () => {
-      this.openRecap();
+      renderInterfaceBasket.onClickValidation?.();
+      this.cart.length = 0;
+      this.renderCart();
     });
 
     this.renderCart();
   }
 
-  private openRecap(): void {
-    // à implémenter selon ta navigation
-  }
-
   private renderCart(): void {
-    const count = this.cart.reduce((s, i) => s + i.qty, 0);
-    const total = this.cart.reduce((s, i) => s + i.qty * i.price, 0);
+    const count = this.cart.reduce((s, i) => s + i.quantity, 0);
+    const total = this.cart.reduce((s, i) => s + i.quantity * i.price, 0);
 
     const countLabel = this.el.querySelector('#cart-count-label');
     const subtotal = this.el.querySelector('#sum-subtotal');
@@ -95,7 +95,7 @@ export class Basket {
         <div class="info">
           <div class="pname">${item.name}</div>
           <div class="pprice">${fmt(item.price)}</div>
-          <div class="meta">Qté : ${item.qty}</div>
+          <div class="meta">Qté : ${item.quantity}</div>
         </div>
         <button class="del" data-idx="${idx}">✕</button>
       </div>`

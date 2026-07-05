@@ -50,14 +50,14 @@ describe('Basket Component (ms-market)', () => {
     const item1: CartItem = {
       name: 'Tissu Wax',
       price: 4500,
-      qty: 1,
+      quantity: 1,
       color: '#ff0000',
       icon: '👕',
     };
     const item2: CartItem = {
       name: 'Bazin',
       price: 6000,
-      qty: 2,
+      quantity: 2,
       color: '#0000ff',
       icon: '👗',
     };
@@ -95,7 +95,7 @@ describe('Basket Component (ms-market)', () => {
     const item: CartItem = {
       name: 'Pagne',
       price: 3000,
-      qty: 2,
+      quantity: 2,
       color: '#green',
       icon: '🧣',
     };
