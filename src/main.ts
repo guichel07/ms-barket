@@ -1,5 +1,5 @@
 import 'tek-ms-ds/dist/style.css';
-import { Basket, type RenderInterfaceBasket } from './barket';
+import { Basket, type CartItem, type RenderInterfaceBasket } from './barket';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -9,6 +9,9 @@ basket.render({
   receiptNumber: '00482',
   receiptDate: '22/06/2026',
   onClickValidation: () => console.log('Validation de vente'),
+  onClickRemoveCard: (cart: CartItem) => {
+    console.log(cart);
+  },
 } as RenderInterfaceBasket);
 
 basket.addToCart({

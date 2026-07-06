@@ -13,11 +13,13 @@ export interface RenderInterfaceBasket {
   receiptNumber: string;
   receiptDate: string;
   onClickValidation?: () => void;
+  onClickRemoveCard?: (cartItem: CartItem) => void;
 }
 
 export class Basket {
   private el: HTMLElement;
   private cart: CartItem[];
+  private onClickRemoveCard?: (cartItem: CartItem) => void;
 
   constructor(mountPoint: HTMLElement) {
     this.el = mountPoint;
@@ -40,6 +42,11 @@ export class Basket {
   }
 
   render(renderInterfaceBasket: RenderInterfaceBasket): void {
+    // On stocke le callback une bonne fois pour toutes sur l'instance.
+    // Toutes les méthodes internes (addToCart, removeFromCart, renderCart)
+    // y ont ainsi accès via `this`, sans avoir à se le repasser manuellement.
+    this.onClickRemoveCard = renderInterfaceBasket.onClickRemoveCard;
+
     this.el.innerHTML = `
       <aside class="tab-panel cart-panel" id="panel-cart">
         <div class="cart-header">
@@ -105,6 +112,7 @@ export class Basket {
     this.el.querySelectorAll('.del').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = parseInt((btn as HTMLElement).dataset.idx ?? '0');
+        this.onClickRemoveCard?.(this.cart[idx]);
         this.removeFromCart(idx);
       });
     });
