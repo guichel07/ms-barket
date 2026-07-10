@@ -18,33 +18,36 @@ export interface RenderInterfaceBasket {
 
 export class Basket {
   private el: HTMLElement;
-  private cart: CartItem[];
+  private carts: CartItem[];
   private onClickRemoveCard?: (cartItem: CartItem) => void;
 
   constructor(mountPoint: HTMLElement) {
     this.el = mountPoint;
-    this.cart = [];
+    this.carts = [];
   }
 
+  getItems() {
+    return this.carts;
+  }
+  setItems(_items : CartItem[]) {
+    this.carts = _items;
+  }
   addToCart(item: CartItem): void {
-    const existing = this.cart.find((i) => i.name === item.name);
+    const existing = this.carts.find((i) => i.name === item.name);
     if (existing) {
       existing.quantity += item.quantity;
     } else {
-      this.cart.push(item);
+      this.carts.push(item);
     }
     this.renderCart();
   }
 
   removeFromCart(idx: number): void {
-    this.cart.splice(idx, 1);
+    this.carts.splice(idx, 1);
     this.renderCart();
   }
 
   render(renderInterfaceBasket: RenderInterfaceBasket): void {
-    // On stocke le callback une bonne fois pour toutes sur l'instance.
-    // Toutes les méthodes internes (addToCart, removeFromCart, renderCart)
-    // y ont ainsi accès via `this`, sans avoir à se le repasser manuellement.
     this.onClickRemoveCard = renderInterfaceBasket.onClickRemoveCard;
 
     this.el.innerHTML = `
@@ -67,7 +70,7 @@ export class Basket {
 
     this.el.querySelector('.btn-validate')?.addEventListener('click', () => {
       renderInterfaceBasket.onClickValidation?.();
-      this.cart.length = 0;
+      this.carts.length = 0;
       this.renderCart();
     });
 
@@ -75,8 +78,8 @@ export class Basket {
   }
 
   private renderCart(): void {
-    const count = this.cart.reduce((s, i) => s + i.quantity, 0);
-    const total = this.cart.reduce((s, i) => s + i.quantity * i.price, 0);
+    const count = this.carts.reduce((s, i) => s + i.quantity, 0);
+    const total = this.carts.reduce((s, i) => s + i.quantity * i.price, 0);
 
     const countLabel = this.el.querySelector('#cart-count-label');
     const subtotal = this.el.querySelector('#sum-subtotal');
@@ -89,12 +92,12 @@ export class Basket {
     subtotal.textContent = fmt(total);
     sumTotal.textContent = fmt(total);
 
-    if (this.cart.length === 0) {
+    if (this.carts.length === 0) {
       cartList.innerHTML = `<div class="empty-state"><span class="mark">Panier vide</span>Allez dans « Produits » pour ajouter un article</div>`;
       return;
     }
 
-    cartList.innerHTML = this.cart
+    cartList.innerHTML = this.carts
       .map(
         (item, idx) => `
       <div class="cart-card">
@@ -112,7 +115,7 @@ export class Basket {
     this.el.querySelectorAll('.del').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = parseInt((btn as HTMLElement).dataset.idx ?? '0');
-        this.onClickRemoveCard?.(this.cart[idx]);
+        this.onClickRemoveCard?.(this.carts[idx]);
         this.removeFromCart(idx);
       });
     });
