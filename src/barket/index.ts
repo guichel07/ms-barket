@@ -36,6 +36,7 @@ export class Basket {
 
   resetItems() {
     this.setItems([]);
+    this.renderCart();
   }
 
   addToCart(item: CartItem): void {
