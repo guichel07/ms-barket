@@ -33,6 +33,11 @@ export class Basket {
   setItems(_items : CartItem[]) {
     this.carts = _items;
   }
+
+  resetItems() {
+    this.setItems([]);
+  }
+
   addToCart(item: CartItem): void {
     const existing = this.carts.find((i) => i.name === item.name);
     if (existing) {
