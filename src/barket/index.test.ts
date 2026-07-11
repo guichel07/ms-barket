@@ -51,6 +51,7 @@ describe('Basket Component (ms-market)', () => {
       id: '2',
       name: 'Tissu Wax',
       price: 4500,
+      category: "santé",
       quantity: 1,
       color: '#ff0000',
       icon: '👕',
@@ -59,6 +60,7 @@ describe('Basket Component (ms-market)', () => {
       id: '4',
       name: 'Bazin',
       price: 6000,
+      category: "santé",
       quantity: 2,
       color: '#0000ff',
       icon: '👗',
@@ -98,6 +100,7 @@ describe('Basket Component (ms-market)', () => {
       id: '1',
       name: 'Pagne',
       price: 3000,
+      category: "santé",
       quantity: 2,
       color: '#green',
       icon: '🧣',
@@ -118,21 +121,4 @@ describe('Basket Component (ms-market)', () => {
     );
     expect(container.querySelector('#sum-total')?.textContent).toBe('0 F');
   });
-
-  // // TEST 4 : Interception de la validation de vente
-  // test('Should trigger openRecap when clicking the validation button', () => {
-  //   basket.render(mockMeta);
-
-  //   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  //   const openRecapSpy = vi.spyOn(basket as any, 'openRecap');
-
-  //   const validateBtn = container.querySelector(
-  //     '.btn-validate'
-  //   ) as HTMLButtonElement;
-  //   expect(validateBtn).not.toBeNull();
-
-  //   validateBtn.click();
-
-  //   expect(openRecapSpy).toHaveBeenCalledTimes(1);
-  // });
 });

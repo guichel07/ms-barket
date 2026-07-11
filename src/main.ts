@@ -19,6 +19,7 @@ basket.addToCart({
   name: 'Robe fleurie',
   price: 5000,
   quantity: 1,
+  category: "santé",
   color: '#f472b6',
   icon: '👗',
 });
@@ -26,6 +27,7 @@ basket.addToCart({
   id: '2',
   name: 'Sac en cuir',
   price: 12000,
+  category: "santé",
   quantity: 1,
   color: '#a78bfa',
   icon: '👜',
@@ -34,6 +36,7 @@ basket.addToCart({
   id: '3',
   name: 'Robe fleurie',
   price: 5000,
+  category: "santé",
   quantity: 1,
   color: '#f472b6',
   icon: '👗',
