@@ -1,7 +1,7 @@
 {
   "name": "tek-ms-barket",
   "private": false,
-  "version": "v1.0.8",
+  "version": "v1.0.9",
   "type": "module",
   "main": "./dist/ms-barket.js",
   "module": "./dist/ms-barket.js",

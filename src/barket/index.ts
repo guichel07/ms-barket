@@ -71,7 +71,6 @@ export class Basket {
 
     this.el.querySelector('.btn-validate')?.addEventListener('click', () => {
       renderInterfaceBasket.onClickValidation?.();
-      this.carts.length = 0;
       this.renderCart();
     });
 
