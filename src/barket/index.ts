@@ -54,6 +54,10 @@ export class Basket {
     this.renderCart();
   }
 
+  toggleVisibilityOfTheCartPanel() {
+    this.el.querySelector<HTMLElement>("#panel-cart")?.classList.toggle("visible")
+  }
+
   render(renderInterfaceBasket: RenderInterfaceBasket): void {
     this.onClickRemoveCard = renderInterfaceBasket.onClickRemoveCard;
 
