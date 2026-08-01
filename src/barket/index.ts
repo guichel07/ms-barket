@@ -1,10 +1,11 @@
-import { fmt } from '../constants';
+import { fmt, fmtQty } from '../constants';
 
 export interface CartItem {
   id: string;
   name: string;
   price: number;
   quantity: number;
+  unit: 'piece' | 'kg';
   category: string;
   color: string;
   icon: string;
@@ -115,7 +116,7 @@ export class Basket {
         <div class="info">
           <div class="pname">${item.name}</div>
           <div class="pprice">${fmt(item.price)}</div>
-          <div class="meta">Qté : ${item.quantity}</div>
+          <div class="meta">Qté : ${fmtQty(item.quantity, item.unit)}</div>
         </div>
         <button class="del" data-idx="${idx}">✕</button>
       </div>`

@@ -6,6 +6,12 @@ import type { CartItem, RenderInterfaceBasket } from './index';
 // Mock de la fonction de formatage passée à l'affichage
 vi.mock('../constants', () => ({
   fmt: (value: number) => `${value} F`,
+  fmtQty: (quantity: number, unit: 'piece' | 'kg') => {
+    const rounded = Math.round(quantity * 100) / 100;
+    return unit === 'kg'
+      ? `${rounded} kg`
+      : `${rounded} ${rounded === 1 ? 'pièce' : 'pièces'}`;
+  },
 }));
 
 describe('Basket Component (ms-market)', () => {
@@ -53,6 +59,7 @@ describe('Basket Component (ms-market)', () => {
       price: 4500,
       category: "santé",
       quantity: 1,
+      unit: 'piece',
       color: '#ff0000',
       icon: '👕',
     };
@@ -62,6 +69,7 @@ describe('Basket Component (ms-market)', () => {
       price: 6000,
       category: "santé",
       quantity: 2,
+      unit: 'piece',
       color: '#0000ff',
       icon: '👗',
     };
@@ -102,6 +110,7 @@ describe('Basket Component (ms-market)', () => {
       price: 3000,
       category: "santé",
       quantity: 2,
+      unit: 'piece',
       color: '#green',
       icon: '🧣',
     };
@@ -120,5 +129,65 @@ describe('Basket Component (ms-market)', () => {
       '0 ARTICLES'
     );
     expect(container.querySelector('#sum-total')?.textContent).toBe('0 F');
+  });
+
+  // TEST 4 : Affichage de la quantité pour un article vendu au kg (fractionnaire)
+  test('Should render a fractional kg quantity with the unit label and rounded value', () => {
+    basket.render(mockMeta);
+
+    const kgItem: CartItem = {
+      id: '5',
+      name: 'Riz',
+      price: 500,
+      category: 'alimentaire',
+      quantity: 0.5,
+      unit: 'kg',
+      color: '#a0a0a0',
+      icon: '🌾',
+    };
+    basket.addToCart(kgItem);
+
+    const meta = container.querySelector('.cart-card .meta');
+    expect(meta?.textContent).toBe('Qté : 0.5 kg');
+  });
+
+  // TEST 5 : La quantité au kg doit gommer les artefacts de virgule flottante
+  test('Should round away floating point artifacts for kg quantities', () => {
+    basket.render(mockMeta);
+
+    const kgItem: CartItem = {
+      id: '6',
+      name: 'Sucre',
+      price: 750,
+      category: 'alimentaire',
+      quantity: 0.1 + 0.2, // 0.30000000000000004 without rounding
+      unit: 'kg',
+      color: '#b0b0b0',
+      icon: '🍬',
+    };
+    basket.addToCart(kgItem);
+
+    const meta = container.querySelector('.cart-card .meta');
+    expect(meta?.textContent).toBe('Qté : 0.3 kg');
+  });
+
+  // TEST 6 : Affichage de la quantité pour un article vendu à la pièce (entier)
+  test('Should render an integer piece quantity with the unit label', () => {
+    basket.render(mockMeta);
+
+    const pieceItem: CartItem = {
+      id: '7',
+      name: 'Savon',
+      price: 300,
+      category: 'hygiène',
+      quantity: 3,
+      unit: 'piece',
+      color: '#c0c0c0',
+      icon: '🧼',
+    };
+    basket.addToCart(pieceItem);
+
+    const meta = container.querySelector('.cart-card .meta');
+    expect(meta?.textContent).toBe('Qté : 3 pièces');
   });
 });

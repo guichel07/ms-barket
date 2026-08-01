@@ -19,6 +19,7 @@ basket.addToCart({
   name: 'Robe fleurie',
   price: 5000,
   quantity: 1,
+  unit: 'piece',
   category: "santé",
   color: '#f472b6',
   icon: '👗',
@@ -29,6 +30,7 @@ basket.addToCart({
   price: 12000,
   category: "santé",
   quantity: 1,
+  unit: 'piece',
   color: '#a78bfa',
   icon: '👜',
 });
@@ -38,6 +40,7 @@ basket.addToCart({
   price: 5000,
   category: "santé",
   quantity: 1,
+  unit: 'piece',
   color: '#f472b6',
   icon: '👗',
 });
