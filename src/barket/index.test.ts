@@ -190,4 +190,29 @@ describe('Basket Component (ms-market)', () => {
     const meta = container.querySelector('.cart-card .meta');
     expect(meta?.textContent).toBe('Qté : 3 pièces');
   });
+
+  // TEST 7 : setItems() doit re-render immédiatement (ex: resynchro depuis le récap)
+  test('setItems() re-renders the cart display without needing a separate call', () => {
+    basket.render(mockMeta);
+
+    const item: CartItem = {
+      id: '8',
+      name: 'Huile',
+      price: 1500,
+      category: 'alimentaire',
+      quantity: 2,
+      unit: 'piece',
+      color: '#a0a0a0',
+      icon: '🛢️',
+    };
+    basket.setItems([item]);
+
+    expect(container.querySelector('#cart-count-label')?.textContent).toBe('2 ARTICLES');
+    expect(container.querySelector('.cart-card .pname')?.textContent).toBe('Huile');
+
+    basket.setItems([]);
+
+    expect(container.querySelector('#cart-count-label')?.textContent).toBe('0 ARTICLES');
+    expect(container.querySelector('.empty-state')).toBeTruthy();
+  });
 });

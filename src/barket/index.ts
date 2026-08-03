@@ -33,11 +33,11 @@ export class Basket {
   }
   setItems(_items : CartItem[]) {
     this.carts = _items;
+    this.renderCart();
   }
 
   resetItems() {
     this.setItems([]);
-    this.renderCart();
   }
 
   addToCart(item: CartItem): void {
