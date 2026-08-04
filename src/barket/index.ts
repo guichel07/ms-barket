@@ -5,7 +5,9 @@ export interface CartItem {
   name: string;
   price: number;
   quantity: number;
-  unit: 'piece' | 'kg';
+  atomicUnit: string;
+  /** Libellé du palier de vente choisi (ex: "Carton de 12") — absent = vente à l'unité atomique. */
+  soldAsLabel?: string;
   category: string;
   color: string;
   icon: string;
@@ -41,7 +43,12 @@ export class Basket {
   }
 
   addToCart(item: CartItem): void {
-    const existing = this.carts.find((i) => i.name === item.name);
+    // Fusion par (name, soldAsLabel) : un même article vendu dans deux modes
+    // différents (ex: "3 pièces" puis "1 Carton de 12") ne doit jamais être
+    // confondu en une seule ligne — chaque mode a son propre prix et ratio.
+    const existing = this.carts.find(
+      (i) => i.name === item.name && i.soldAsLabel === item.soldAsLabel
+    );
     if (existing) {
       existing.quantity += item.quantity;
     } else {
@@ -116,7 +123,7 @@ export class Basket {
         <div class="info">
           <div class="pname">${item.name}</div>
           <div class="pprice">${fmt(item.price)}</div>
-          <div class="meta">Qté : ${fmtQty(item.quantity, item.unit)}</div>
+          <div class="meta">Qté : ${item.soldAsLabel ? `${Math.round(item.quantity * 100) / 100} × ${item.soldAsLabel}` : fmtQty(item.quantity, item.atomicUnit)}</div>
         </div>
         <button class="del" data-idx="${idx}">✕</button>
       </div>`

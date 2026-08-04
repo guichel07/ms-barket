@@ -59,7 +59,7 @@ describe('Basket Component (ms-market)', () => {
       price: 4500,
       category: "santé",
       quantity: 1,
-      unit: 'piece',
+      atomicUnit: 'pièce',
       color: '#ff0000',
       icon: '👕',
     };
@@ -69,7 +69,7 @@ describe('Basket Component (ms-market)', () => {
       price: 6000,
       category: "santé",
       quantity: 2,
-      unit: 'piece',
+      atomicUnit: 'pièce',
       color: '#0000ff',
       icon: '👗',
     };
@@ -110,7 +110,7 @@ describe('Basket Component (ms-market)', () => {
       price: 3000,
       category: "santé",
       quantity: 2,
-      unit: 'piece',
+      atomicUnit: 'pièce',
       color: '#green',
       icon: '🧣',
     };
@@ -141,7 +141,7 @@ describe('Basket Component (ms-market)', () => {
       price: 500,
       category: 'alimentaire',
       quantity: 0.5,
-      unit: 'kg',
+      atomicUnit: 'kg',
       color: '#a0a0a0',
       icon: '🌾',
     };
@@ -161,7 +161,7 @@ describe('Basket Component (ms-market)', () => {
       price: 750,
       category: 'alimentaire',
       quantity: 0.1 + 0.2, // 0.30000000000000004 without rounding
-      unit: 'kg',
+      atomicUnit: 'kg',
       color: '#b0b0b0',
       icon: '🍬',
     };
@@ -181,7 +181,7 @@ describe('Basket Component (ms-market)', () => {
       price: 300,
       category: 'hygiène',
       quantity: 3,
-      unit: 'piece',
+      atomicUnit: 'pièce',
       color: '#c0c0c0',
       icon: '🧼',
     };
@@ -201,7 +201,7 @@ describe('Basket Component (ms-market)', () => {
       price: 1500,
       category: 'alimentaire',
       quantity: 2,
-      unit: 'piece',
+      atomicUnit: 'pièce',
       color: '#a0a0a0',
       icon: '🛢️',
     };
@@ -214,5 +214,63 @@ describe('Basket Component (ms-market)', () => {
 
     expect(container.querySelector('#cart-count-label')?.textContent).toBe('0 ARTICLES');
     expect(container.querySelector('.empty-state')).toBeTruthy();
+  });
+
+  // TEST 8 : un article vendu via un palier de conditionnement affiche son libellé
+  test('Should display the packaging level label instead of a bare unit quantity', () => {
+    basket.render(mockMeta);
+
+    const cartonItem: CartItem = {
+      id: '9',
+      name: 'Lait en poudre',
+      price: 11000,
+      category: 'alimentaire',
+      quantity: 1,
+      atomicUnit: 'pièce',
+      soldAsLabel: 'Carton de 12',
+      color: '#2196f3',
+      icon: '🥛',
+    };
+    basket.addToCart(cartonItem);
+
+    const meta = container.querySelector('.cart-card .meta');
+    expect(meta?.textContent).toBe('Qté : 1 × Carton de 12');
+  });
+
+  // TEST 9 : même article, deux modes de vente différents = deux lignes distinctes
+  test('Should keep two separate cart lines for the same article sold in two different modes', () => {
+    basket.render(mockMeta);
+
+    const piece: CartItem = {
+      id: '9',
+      name: 'Lait en poudre',
+      price: 1000,
+      category: 'alimentaire',
+      quantity: 3,
+      atomicUnit: 'pièce',
+      color: '#2196f3',
+      icon: '🥛',
+    };
+    const carton: CartItem = {
+      id: '9',
+      name: 'Lait en poudre',
+      price: 11000,
+      category: 'alimentaire',
+      quantity: 1,
+      atomicUnit: 'pièce',
+      soldAsLabel: 'Carton de 12',
+      color: '#2196f3',
+      icon: '🥛',
+    };
+
+    basket.addToCart(piece);
+    basket.addToCart(carton);
+
+    expect(container.querySelectorAll('.cart-card').length).toBe(2);
+
+    // Rajouter le même mode fusionne bien (pas une 3ème ligne)
+    basket.addToCart(carton);
+    expect(container.querySelectorAll('.cart-card').length).toBe(2);
+    expect(basket.getItems().find((i) => i.soldAsLabel === 'Carton de 12')?.quantity).toBe(2);
   });
 });
